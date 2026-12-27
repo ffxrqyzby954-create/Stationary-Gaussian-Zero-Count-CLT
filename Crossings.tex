@@ -1,0 +1,345 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,d}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ph}{\varphi}
+\title[A normal limit criterion for zero counts]{A spectral criterion for the central limit theorem for stationary Gaussian zero counts}
+\subjclass[2020]{Primary 60F05, 60G15. Secondary 60G10, 60H07}
+\keywords{Zero crossings, stationary Gaussian process, central limit theorem, spectral measure, Geman condition}
+\hypersetup{pdftitle={A spectral criterion for the central limit theorem for stationary Gaussian zero counts},
+pdfkeywords={Cuzick Slud zero crossing CLT, Gaussian zeros, Assaf Buckley Feldheim, Geman condition, spectral concentration}}
+\begin{document}
+\begin{abstract}
+We give a necessary and sufficient condition for normal convergence of the standardized zero
+count of a stationary Gaussian process under the Geman condition. The spectrum must be nonatomic
+and the largest weighted spectral mass in a bin of width $1/T$ must be negligible in the Euclidean
+norm of all such masses. This covers both linear and superlinear variance. In the linear regime
+an atom at the distinguished frequency produces a nonconstant variance mixture. The proof uses
+conditional Rice intensities and the variance comparison in a companion paper.
+\end{abstract}
+\maketitle
+
+\section{A criterion at the observation scale}
+Let $f$ be a centered real stationary Gaussian process of unit variance with spectral probability
+$\rho$, covariance $r(t)=\int e^{-itx}\rho(dx)$ and $0<\sigma^2=\int x^2\rho(dx)<\infty$.
+Assume the zero count $N_T$ on $[0,T]$ has finite variance on bounded intervals, equivalently
+$\int_0^1(r''(t)-r''(0))\dd t/t<\infty$ \cite{KL}. Exclude the monochromatic case
+$r(t)=\cos(\sigma t)$. For $j\in\mathbb Z$ put
+\[
+ m_j(T)=\int_{[j/T,(j+1)/T)}|1-x^2/\sigma^2|\,\rho(dx).
+\]
+\begin{theorem}\label{main}
+As $T\to\infty$,
+\[
+ \frac{N_T-\sigma T/\pi}{\sqrt{\Var N_T}}\Longrightarrow N(0,1)
+ \quad\Longleftrightarrow\quad
+ \rho\text{ has no atoms}\quad\text{and}\quad
+ \frac{\max_j m_j(T)}{(\sum_j m_j(T)^2)^{1/2}}\longrightarrow0 .
+\]
+In the linear-variance regime the second condition is automatic.
+\end{theorem}
+
+Our starting points are the central limit theorem of Cuzick \cite{Cuz} and the crossing
+expansions of Slud \cite{Slud}. For background on the second chaos and linear variance see
+\cite{ABF,LR}. Theorem~\ref{main} is a classification result in this line of work.
+We use the variance theorem and the nonnegative integral identity of \cite{Zeroes}.
+Thus the dependence on the companion preprint includes its estimate for singular spectra.
+
+Rescale time by replacing $f(t)$ by $f(t/\sigma)$ and $T$ by $\sigma T$. This leaves the
+bin masses unchanged. We use $\sigma=1$ below. If $\rho$ has an atom outside $\{-1,1\}$,
+then $\Var N_T\asymp T^2$ by \cite[Proposition 11]{ABF} and subdivision into unit intervals.
+Indeed the triangular average of $(r+r'')^2$ divided by the interval length detects the atoms
+of $(1-x^2)\rho(dx)$. The standardized variables are bounded below uniformly for large $T$,
+precluding a normal limit.
+
+Otherwise, up to a positive scalar factor,
+\[
+ f(t)=X(t)+h(t),\qquad h(t)=A\cos t+B\sin t,
+\]
+where $X$ has a nonatomic spectral probability $\nu$ with second moment one, and $A,B$ are
+independent $N(0,\tau)$ variables independent of $X$. Here $\tau=a/(1-a)$ with
+$a=\rho(\{-1,1\})$ and $\tau=0$ is allowed. Write $c=\widehat\nu$, $g=c+c''$ and
+$M_T=\int_0^T(T-t)g(t)^2\dd t$. By \cite[Theorem 1]{Zeroes},
+\begin{equation}\label{var}
+ \begin{cases}
+ \Var N_T\sim M_T/(\pi^2(1+2\tau)) & g\notin L^2(\R),\\
+ \Var N_T/T\to V_\tau\in(0,\infty)&g\in L^2(\R).
+ \end{cases}
+\end{equation}
+
+\section{Projection with a sinusoidal mean}
+Let $\ph$ be the standard normal density and put
+\[
+ m(u,v)=\ph(u)\E|G+v|,\qquad G\sim N(0,1),\qquad u=h(t),\quad v=h'(t).
+\]
+Below all subscripts on $m$ denote partial derivatives evaluated along this orbit.
+The conditional intensity given $A,B$ is $m(u,v)$.
+Its average over a period is $1/\pi$. Indeed averaging the law of a planar standard Gaussian
+shifted by $(u,v)$ over a period gives a radial density $p$. Integrating $|y|p(0,y)$ over $y$
+gives $1/\pi$ by polar coordinates. Thus the conditional mean differs from $T/\pi$ by
+$O(1+|A|+|B|)$, uniformly in $T$.
+
+We record a conditional form of the Rice formula used below. Split $X=Y+U$ into independent
+stationary Gaussian parts, each having equal value and derivative variances. If the residual
+variance is $b>0$, the conditional expectation of $N_T$ given $h,Y$ is
+\begin{equation}\label{conditional}
+ \int_0^T m_b(h+Y,h'+Y')\dd t,\qquad m_b(p,q)=m(p/\sqrt b,q/\sqrt b).
+\end{equation}
+For justification, count sign changes on dyadic subdivisions. These increase to the count in
+$L^2$ by the mean Rice formula and finite second moment, as in \cite{Zeroes}.
+For a mesh step of length $\delta$, condition on the two endpoint means and use the density
+of $(U(t),(U(t+\delta)-U(t))/\delta)$. It converges to the product of two $N(0,b)$
+densities and has a uniform Gaussian bound. Divide the conditional sign-change probability
+by $\delta$ and integrate the first value over the crossing interval, whose length is
+$\delta$ times the absolute total slope. The limit is $m_b$ by mean-square convergence of
+the difference quotients. More explicitly, convergence of these integrals is uniform on compact
+mean and slope sets, with bound $C_b(1+|\text{mean slope}|)$ by the Gaussian density bound.
+Uniform moment bounds give $L^2$ convergence uniformly over the mesh, and mean-square Riemann
+summation proves \eqref{conditional}.
+
+Conditional on $h$, the first and second chaos projections in the noise $X$ are
+\[
+ \int_0^T (m_u X+m_v X')\dd t,\qquad
+ \frac12\int_0^T\{m_{uu}(X^2-1)+2m_{uv}XX'+m_{vv}(X'^2-1)\}\dd t .
+\]
+Indeed insert $Y=sX_1$, $U=\sqrt{1-s^2}X_2$ for independent copies, $0<s<1$.
+Conditioning on $X_1$ multiplies the chaos of order $k$ by $s^k$ under the copy identification,
+by the Hermite generating function. Differentiate \eqref{conditional} at $s=0$ or project its
+integrand by Gaussian integration by parts, using independence of $X_1,X_1'$ at a fixed time.
+Averaging $m_{1-s^2}$ over $(sX_1,sX_1')$ gives $m$ with the same identity for derivatives,
+which proves the formulas. All these statements hold in joint $L^2$, hence for almost every $h$.
+
+Now $m_u=-um$, $m_{uv}=-u m_v$ and
+\begin{equation}\label{cancel}
+ m_{vv}=m-vm_v=\pi^{-1}e^{-(A^2+B^2)/2},\qquad
+ (m_v)'=m_u,\qquad m_{uu}-(m_{uv})'=-m_{vv}.
+\end{equation}
+These follow from $u'=v$, $v'=-u$. The first projection is $[m_v X]_0^T$ and the second is
+\begin{equation}\label{second}
+             e^{-(A^2+B^2)/2} Q_T+\tfrac12[m_{uv}(X^2-1)]_0^T,
+ \qquad Q_T=\frac1{2\pi}\int_0^T (X'^2-X^2)\dd t.
+\end{equation}
+The endpoint terms are bounded in $L^2$ uniformly in $T$. The integrations by parts hold
+in mean square since finite spectral second moment gives mean-square differentiability
+also for the squared process by Gaussian moment bounds.
+
+\section{Superlinear variance}
+Suppose $g\notin L^2$. Wick's formula and integration by parts give
+\[
+ \Var Q_T=\pi^{-2}\int_0^T(T-t)(c^2+(c'')^2-2(c')^2)\dd t
+ =\pi^{-2}(M_T+1-c(T)^2).
+\]
+Since $\E e^{-(A^2+B^2)}=(1+2\tau)^{-1}$, \eqref{var} and orthogonality of the projection
+in \eqref{second} imply
+\begin{equation}\label{approx}
+ \|N_T-T/\pi-e^{-(A^2+B^2)/2}Q_T\|_2=o(\sqrt{M_T}).
+\end{equation}
+
+We give the operator details behind the bin criterion. The real spectral Hilbert space consists
+of $L^2(\nu)$ functions satisfying $f(-x)=\overline{f(x)}$. Up to the constant $1/(2\pi)$ the
+operator for $Q_T$ on its complexification has kernel
+\[
+     (xy-1)D_T(x-y),\qquad D_T(z)=\int_0^T e^{-itz}\dd t.
+\]
+Indeed integrate the difference of rank-one operators for the derivative and the value.
+The kernel commutes with reflection followed by conjugation, so the real and complex eigenvalue
+lists agree. Write $w(x)=x^2-1$. Replace $xy-1$ by
+\[
+ \operatorname{sgn}(w(x))\sqrt{|w(x)w(y)|}\,\ind_{\{w(x)w(y)>0\}} .
+\]
+This changes the operator by $O(1)$ in Hilbert--Schmidt norm, since the pointwise error before
+multiplying by $D_T$ is at most $(|w(x)-w(y)|+(x-y)^2)/2$ by the arithmetic and geometric
+mean comparison, and $|(x-y)D_T(x-y)|\le2$. Use $\int x^2\dd\nu=1$.
+
+The new operator splits according to the sign of $w$. On each part let $\beta$ be the restriction
+of $|w|\nu$ and $b_j$ its masses in the stated bins. Up to sign the nonzero spectrum is that of
+\[
+ B_\beta=\int v_x\otimes v_x^*\,\beta(dx),\qquad v_x(t)=e^{itx}\quad(0\le t\le T),
+\]
+by exchanging $V^*V$ and $VV^*$ for the Fourier integral map. We have
+\[
+ \|B_\beta\|_{\HS}^2\asymp T^2\sum_j b_j^2,\qquad \|B_\beta\|_{\op}\asymp T\max_j b_j.
+\]
+For the first integrate $|D_T(x-y)|^2$ against two copies of $\beta$. The kernel is bounded
+below by a constant times $T^2$ within a bin and above by $CT^2/(1+l^2)$ between bins $l$
+indices apart. For the second test a normalized exponential at a heaviest bin center.
+For the upper bound, the Fourier transform $p$ of a unit vector on $[0,T]$ satisfies on a bin $I$
+$\sup_I|p|^2\le 2T\int_I|p|^2+2T^{-1}\int_I|p'|^2$. Sum using Plancherel.
+Combining the two signs changes the bin comparisons by absolute factors only. The masses
+computed using $\rho$ differ by the fixed factor $1-a$.
+
+In a real eigenbasis the standardized form is a sum of independent $(G_j^2-1)/\sqrt2$ with
+coefficients of squared sum one, proportional to the eigenvalues. Along any sequence, order them
+by decreasing modulus and pass to a coordinatewise limit $(d_j)$. The limit law is
+$\sum d_j(G_j^2-1)/\sqrt2$ plus an independent Gaussian of variance $1-\sum d_j^2$.
+Indeed the log characteristic function of the tail after $k$ terms differs from the corresponding
+Gaussian one by $O_t(k^{-1/2})$ at fixed argument $t$, by Taylor expansion and the bound
+$(k+1)^{-1/2}$ on each tail coefficient. Its limiting fourth moment as a property of this law
+is $3+12\sum d_j^4$ by independence. Multiplication by the independent factor
+$e^{-(A^2+B^2)/2}\sqrt{1+2\tau}$ in \eqref{approx} strictly increases this fourth moment
+if $\tau>0$. Thus normal convergence requires $\tau=0$ and vanishing maximum normalized
+eigenvalue in modulus, which also suffice. The Hilbert--Schmidt norm tends to infinity,
+so the bounded perturbation is negligible and the bin estimates give the assertion.
+
+\section{Linear variance}
+Let $g\in L^2$. The signed measure $(1-x^2)\nu$ has an $L^2$ density by Plancherel.
+In particular $\nu$ is absolutely continuous since it has no atoms at $\pm1$.
+The weighted positive density defining $m_j$ belongs to $L^2$ too.
+Cauchy--Schwarz and absolute continuity of its squared integral give
+$\max_j m_j=o(T^{-1/2})$. Also $T\sum m_j^2$ tends to the positive squared norm of this
+density, by approximation by continuous compactly supported functions and contractivity of
+bin averaging.
+
+\subsection{Approximating by conditional counts}
+Choose symmetric submeasures $\nu_l\le\nu$ of masses $p_l\in(0,1)$ tending to one, supported on
+$|x|\le l$, $||x|-1|\ge 1/l$, with second moments equal to $p_l$.
+Indeed truncate, scale down the side of $|x|=1$ with larger integral of $|1-x^2|$ to balance
+the two sides, then multiply by $1-1/l$. The balance factors tend to one. These measures have
+square-integrable densities. Realize $X=Y_l+U_l$ with independent parts of spectra $\nu_l$ and
+$\nu-\nu_l$. All splittings can be made with the same $X$ using extra Gaussian noise.
+Let $P_{l,T}=\E[N_T\mid h,Y_l]$. It has the representation \eqref{conditional}.
+
+We show
+\begin{equation}\label{capture}
+             \lim_{l\to\infty}\limsup_{T\to\infty}
+             T^{-1}\E(N_T-P_{l,T})^2=0 .
+\end{equation}
+Use two copies with $h,Y_l$ common and independent residuals. After normalization their cross
+covariance is $k_l(t)=(\widehat\nu_l(t)+\tau\cos t)/(1+\tau)$. Their count covariance is
+$\Var P_{l,T}$. We recall the two-point calculation of \cite{Zeroes}. For a covariance $k$
+put $x=k$, $y=k'$, $z=k''$, $D=1-x^2$, $B_0=D-y^2$, $u=-(Dz+xy^2)/B_0$,
+$\Phi(u)=\sqrt{1-u^2}+u\arcsin u$ and
+\[
+ H(k)=B_0 D^{-3/2}\{\Phi(u)-\Phi(x)-(u-x)\arcsin x\}\ge0 .
+\]
+The normalized pair intensity minus one is
+\[
+             B_0D^{-3/2}\Phi(u)-1
+           =H(k)+\left(-y\arcsin(x)/\sqrt D\right)'.
+\]
+The normalization multiplies the intensity by $\pi^2$.
+For two copies all covariance matrices of a value and derivative on each side are nonsingular
+even at zero, by the independent residuals. The same two-point Rice calculation applies directly,
+or one can integrate the product in \eqref{conditional} using the joint Gaussian density.
+There is no diagonal term and $k_l'(0)=0$, so the derivative contributes $O(1)$ to the covariance
+after integrating the triangle, since its primitive there is $-((\arcsin k_l)^2)'/2$.
+For one process the diagonal term is canceled by the boundary at zero \cite{Zeroes}.
+Consequently, with $k=(c+\tau\cos)/(1+\tau)$,
+\[
+ \lim_{T\to\infty}\Var P_{l,T}/T=\frac2{\pi^2}\int_0^\infty H(k_l)\dd t,\qquad
+ V_\tau=\frac2{\pi^2}\int_0^\infty H(k)\dd t .
+\]
+The first limit exists by monotone convergence and is at most $V_\tau$ by projection.
+Since $k_l$ and its first two derivatives converge to those of $k$, Fatou's lemma on $t>0$
+gives convergence of these limits to $V_\tau$. This proves \eqref{capture}.
+
+\subsection{Limits conditional on the sinusoid}
+For fixed $l,A,B$, the integrand of \eqref{conditional} is a smooth periodic family of
+functions of the standard Gaussian vector $(Y_l,Y_l')/\sqrt{p_l}$.
+Its constant term integrates to $T/\pi+O_h(1)$. Its linear term integrates to
+$[m_v Y_l]_0^T$ by \eqref{cancel} and Gaussian integration by parts. After subtracting these
+terms the functions have mean and mean gradient zero at each time.
+The covariance envelope $R$ of the standard vector, the maximum absolute entry of its lag
+covariance, lies in $L^2$ by Plancherel. Therefore
+\begin{equation}\label{cond}
+  (P_{l,T}-T/\pi)/\sqrt T\ \Longrightarrow\ N(0,s_l(h)^2)\qquad\text{conditionally on }h .
+\end{equation}
+We detail the periodic version of the Gaussian argument. Write the remaining functions as $H_t$
+and the standard vector as $D_t$. Twice interpolating the cross covariance between $D_t,D_{t+v}$
+from zero bounds $|\E H_t(D_t) H_{t+v}(D_{t+v})|$ by $C_{l,h} R(v)^2$, since the first-order
+term vanishes. This covariance is periodic in $t$ at each lag $v$. Period averaging and dominated
+convergence give the limiting variance $s_l(h)^2$. If it vanishes the assertion follows at once.
+
+Otherwise apply the Gaussian interpolation bound of \cite[Lemma 4]{Normal} with derivatives
+bounded in $L^4$ uniformly in the phase. For precision, that result for a fixed function uses
+the normal Stein equation after interpolation with an independent copy. For the time-dependent
+function, the same argument bounds the squared Wasserstein error after standardization by
+\[
+ C_{l,h}T^{-2}\sum_{\Gamma}\int_{[0,T]^4}\prod_{ij\in\Gamma}R(t_i-t_j)
+                         \dd t_1\cdots\dd t_4.
+\]
+Indeed the two gradient scalar products supply edges $12,34$. Interpolating the covariance
+of the products supplies a cross edge. Isolating an untouched centered first derivative by
+one more interpolation supplies a fourth edge. The derivative bounds through order three at
+each separate time suffice by H\"older, so the proof is unchanged. Each graph has one cycle.
+Integrate leaves in $L^1[-T,T]$, one cycle vertex by Cauchy--Schwarz, and the remaining path
+in $L^1[-T,T]$. The bound is $O_{l,h}(T^{-1}\|R\|_2^2(\int_{-T}^T R)^2)=o(1)$.
+The constants in the variance bound above grow at most polynomially in $|A|+|B|$ for fixed $l$
+by the formula for $m_b$. Hence convergence of the conditional variances divided by $T$ also
+holds in $L^1$ of the sinusoid.
+
+The functions $s_l(h)$ are Cauchy in $L^2$ of the sinusoid. Indeed take the difference of
+conditional standard deviations at finite $T$, use the conditional triangle inequality through
+$N_T$, then \eqref{capture}. Denote their limit by $s(h)$. Thus $\E_\tau s(h)^2=V_\tau$, and
+\eqref{cond}, \eqref{capture} give the joint limit with $h$ of $(N_T-T/\pi)/\sqrt T$ as
+$s(h)G$, with $G$ independent standard normal. For $\tau=0$ this gives the required CLT.
+
+\subsection{The mixture is nonconstant}
+For all $\tau>0$ one may take the same function $s$. Indeed the approximating functions $s_l$
+are independent of the law of the sinusoid, and those Gaussian laws on the coefficient plane
+are mutually absolutely continuous. It suffices to show $V_\tau\to0$ as $\tau\to\infty$.
+
+For $k$ as above one has with absolute comparison constants
+\begin{equation}\label{comp}
+ H(k)\asymp
+ \frac{(x+z)^2}{\sqrt{B_0(B_0+|x+z|)}} .
+\end{equation}
+In fact, for $d=|u-x|$ the Taylor remainder of $\Phi$ is comparable to $d^2/\sqrt{D+d}$.
+The lower bound follows from $1-v^2\le D+2d$ between $x$ and $u$.
+For $d\le D$ use $1-(x+s(u-x))^2\ge(1-s)D$ in the integral remainder for the upper bound.
+For $d>D$ use the $1/2$-H\"older continuity of $\arcsin$. Substitute $d=D|x+z|/B_0$.
+Now $x+z=g/(1+\tau)$ and $B_0\ge(1-c^2-(c')^2)/(1+\tau)$ by convexity of the squared norm.
+Thus $H(k)\le C H(c)/(1+\tau)$, proving the claim. Since $V_\tau>0$, $s(h)^2$ cannot be
+constant under any of the equivalent laws. Strict Jensen applied to its Laplace transform
+excludes a Gaussian limit. This completes Theorem~\ref{main}. \hfill$\square$
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{Cuz} J. Cuzick, \emph{A central limit theorem for the number of zeros of a stationary Gaussian process},
+Ann. Probab. \textbf{4} (1976), 547--556. \href{https://doi.org/10.1214/aop/1176996026}{doi:10.1214/aop/1176996026}.
+\bibitem{Slud} E. V. Slud, \emph{MWI representation of the number of curve-crossings by a differentiable
+Gaussian process, with applications}, Ann. Probab. \textbf{22} (1994), 1355--1380.
+\bibitem{KL} M. F. Kratz and J. R. Le\'on, \emph{On the second moment of the number of crossings by a
+stationary Gaussian process}, Ann. Probab. \textbf{34} (2006), 1601--1607.
+\bibitem{LR} R. Lachi\`eze-Rey, \emph{Variance linearity for real Gaussian zeros},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{58} (2022), 2114--2128.
+\bibitem{ABF} E. Assaf, J. Buckley and N. Feldheim, \emph{An asymptotic formula for the variance of the number
+of zeroes of a stationary Gaussian process}, Probab. Theory Related Fields \textbf{187} (2023), 999--1036.
+\bibitem{Zeroes} Z. Liu, \emph{The variance of stationary Gaussian zero counts without mixing},
+\href{https://github.com/ffxrqyzby954-create/Assaf-Buckley-Feldheim-Zero-Variance}{companion preprint}, 2026.
+\bibitem{Normal} Z. Liu, \emph{Normal approximation for Gaussian winding about an arbitrary point},
+\href{https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Quantitative-Winding-CLT}{companion preprint}, 2026.
+\end{thebibliography}
+\end{document}

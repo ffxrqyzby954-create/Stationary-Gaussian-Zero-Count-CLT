@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: A spectral criterion for the central limit theorem for stationary Gaussian zero counts
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Stationary-Gaussian-Zero-Count-CLT
+keywords:
+- Cuzick 1976
+- Slud 1994
+- Geman condition
+- zero count central limit theorem
+- Gaussian zero crossings
+- necessary and sufficient spectral condition
+- stationary Gaussian process
+- noncentral limit
+- spectral concentration
+- Assaf Buckley Feldheim
+abstract: For every centered real stationary unit-variance Gaussian process with finite nonzero
+  spectral second moment, Geman condition and nonmonochromatic spectrum, the zero-count CLT
+  holds exactly when the spectrum has no atoms and its maximal bin mass weighted by |1-x^2/sigma^2|
+  at scale 1/T is negligible relative to the l2 norm of all those masses. Includes nonmixing
+  spectra. Uses the companion zero-count variance theorem.

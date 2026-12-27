@@ -1,0 +1,44 @@
+{
+  "repo": "Stationary-Gaussian-Zero-Count-CLT",
+  "title": "A spectral criterion for the central limit theorem for stationary Gaussian zero counts",
+  "description": "Necessary and sufficient spectral criterion for the zero-count CLT under the Geman condition. From Cuzick (Ann. Probab. 1976) and Slud (1994) to linear and superlinear variance. AI-assisted preprint.",
+  "question": "Classification problem in the line of Jack Cuzick, Annals of Probability 4 (1976), 547–556, and Eric Slud, Annals of Probability 22 (1994), 1355–1380. When is the standardized zero count asymptotically normal?",
+  "result": "For every centered real stationary unit-variance Gaussian process with finite nonzero spectral second moment, Geman condition and nonmonochromatic spectrum, the zero-count CLT holds exactly when the spectrum has no atoms and its maximal bin mass weighted by |1-x^2/sigma^2| at scale 1/T is negligible relative to the l2 norm of all those masses. Includes nonmixing spectra. Uses the companion zero-count variance theorem.",
+  "source_doi": "10.1214/aop/1176996026",
+  "related_doi": "10.1007/s00440-023-01218-4",
+  "keywords": [
+    "Cuzick 1976",
+    "Slud 1994",
+    "Geman condition",
+    "zero count central limit theorem",
+    "Gaussian zero crossings",
+    "necessary and sufficient spectral condition",
+    "stationary Gaussian process",
+    "noncentral limit",
+    "spectral concentration",
+    "Assaf Buckley Feldheim"
+  ],
+  "topics": [
+    "probability",
+    "gaussian-processes",
+    "zero-crossings",
+    "central-limit-theorem",
+    "spectral-analysis",
+    "stochastic-processes",
+    "wiener-chaos",
+    "preprint"
+  ],
+  "msc2020": [
+    "60F05",
+    "60G15",
+    "60G10",
+    "60H07"
+  ],
+  "author": "Zhouding Liu",
+  "date": "2026-12-27",
+  "version": "1.0.0",
+  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "manuscript": "Crossings.pdf",
+  "source": "Crossings.tex",
+  "checks": "check.py"
+}

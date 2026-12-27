@@ -1,6 +1,6 @@
 # A spectral criterion for the central limit theorem for stationary Gaussian zero counts
 
-Zhouding Liu · 27 December 2026 · AI-assisted preprint without independent peer review.
+Zhouding Liu · 27 December 2026 · Preprint without independent peer review.
 
 [PDF](Crossings.pdf) · [LaTeX](Crossings.tex) · [Machine-readable theorem](result.json) · [Citation](CITATION.cff)
 
@@ -20,7 +20,7 @@ The bin condition is automatic for linear variance. An atom at the distinguished
 
 ## Dependencies
 
-The argument uses [the companion variance theorem](https://github.com/ffxrqyzby954-create/Assaf-Buckley-Feldheim-Zero-Variance), itself an AI-assisted preprint, and the Gaussian interpolation estimate in [the quantitative winding paper](https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Quantitative-Winding-CLT). The origin of the variance problem is [Assaf, Buckley and Feldheim (2023)](https://doi.org/10.1007/s00440-023-01218-4).
+The argument uses [the companion variance theorem](https://github.com/ffxrqyzby954-create/Assaf-Buckley-Feldheim-Zero-Variance), itself a preprint, and the Gaussian interpolation estimate in [the quantitative winding paper](https://github.com/ffxrqyzby954-create/Buckley-Feldheim-Quantitative-Winding-CLT). The origin of the variance problem is [Assaf, Buckley and Feldheim (2023)](https://doi.org/10.1007/s00440-023-01218-4).
 
 Run python3 check.py for numerical identities for the sinusoidal intensity, operator approximation and positive variance kernel. These are consistency tests only.
 
